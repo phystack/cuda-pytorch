@@ -1,4 +1,4 @@
-# Phygrid - PyTorch Base Image
+# PhyStack - PyTorch Base Image
 # Optimized for deep learning inference with GPU acceleration
 # Supports both Intel (x64) and ARM architectures
 
@@ -148,7 +148,7 @@ HEALTHCHECK --interval=30s --timeout=15s --start-period=10s --retries=3 \
 CMD ["python", "/app/pytorch_test.py"]
 
 # Labels
-LABEL maintainer="Phygrid"
+LABEL maintainer="PhyStack Holding Limited"
 LABEL version="v1.0.8"
 LABEL description="PyTorch base image for deep learning inference with GPU support"
 LABEL inference.engine="pytorch"

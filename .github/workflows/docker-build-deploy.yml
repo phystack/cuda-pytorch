@@ -163,9 +163,9 @@ jobs:
             type=raw,value=latest
             type=raw,value=${{ needs.version-management.outputs.version }}
           labels: |
-            org.opencontainers.image.title=Phygrid CUDA PyTorch
+            org.opencontainers.image.title=PhyStack CUDA PyTorch
             org.opencontainers.image.description=PyTorch base image for deep learning inference with GPU support
-            org.opencontainers.image.vendor=Phygrid
+            org.opencontainers.image.vendor=PhyStack Holding Limited
             org.opencontainers.image.version=${{ needs.version-management.outputs.version }}
 
       - name: Build and push Docker image

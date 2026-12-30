@@ -122,7 +122,8 @@ Dockerfile              # Multi-arch build with PyTorch installation
 VERSION                 # Semantic version (patch auto-incremented by CI)
 .github/workflows/
   docker-build-deploy.yml  # Build, push, tag, and release workflow
-LICENSE                 # MIT
+LICENSE                 # MIT License (repository files only)
+THIRD_PARTY_NOTICES.md  # Third-party licenses for container image components
 ```
 
 ## Testing
@@ -154,13 +155,23 @@ The pipeline builds `linux/amd64` and `linux/arm64` images, pushes versioned and
 
 **ARM64 build fails for bitsandbytes** -- This is expected. bitsandbytes is only installed on AMD64. The Dockerfile conditionally skips it on ARM64.
 
+## Third-Party Software & Licensing
+
+The [MIT License](./LICENSE) in this repository applies **only to the Dockerfiles, scripts, and documentation in this repository**.
+
+Built container images include third-party software governed by their respective upstream licenses, including:
+
+- **NVIDIA Software** (inherited from `cuda-base`): NVIDIA Deep Learning Container License, NVIDIA CUDA Toolkit EULA, NVIDIA cuDNN SLA, and NVIDIA TensorRT SLA
+- **Operating System & Media** (inherited from `cuda-base`): Ubuntu/Debian OS packages (GPL, LGPL, MIT, BSD, Apache-2.0, etc.) and FFmpeg (LGPL-2.1+)
+- **PyTorch & ML Ecosystem**: PyTorch, TorchVision, and TorchAudio (BSD-3-Clause), Hugging Face Transformers and ecosystem packages (Apache-2.0), bitsandbytes (MIT), OpenCV (Apache-2.0), and scientific Python libraries (BSD-3-Clause / ISC / PSF-based)
+
+See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for full details and upstream license references.
+
 ## Related Documentation
 
 - [phygrid/cuda-base](https://hub.docker.com/r/phygrid/cuda-base) -- upstream base image
 - [PyTorch CUDA compatibility](https://pytorch.org/get-started/locally/) -- version matrix
 - [NVIDIA JetPack 6.1](https://developer.nvidia.com/embedded/jetpack) -- ARM64 Jetson SDK
 - [Phystack CI/CD docs](https://github.com/phystack/ps-devops) -- shared pipeline reference
-
-## License
-
-[MIT](./LICENSE)
+- [LICENSE](./LICENSE) -- MIT (repository files only)
+- [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) -- third-party container image licenses
